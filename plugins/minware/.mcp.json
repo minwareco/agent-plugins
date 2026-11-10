@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "minware": {
+      "type": "http",
+      "url": "https://app.minware.com/api/mcp"
+    }
+  }
+}
