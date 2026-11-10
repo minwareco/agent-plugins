@@ -7,9 +7,9 @@ description: "Summarize the findings of minware's improvement reports — human 
 
 # Improvement summary
 
-This skill runs through the minware connector that comes with this plugin. When its tools are
-missing, ask the user to connect it: in Claude Code with `/mcp`, and in claude.ai, the desktop
-app, or Cowork from the plugin's Connectors tab.
+Call `get_skill` with `skill: "f6248774-ec96-43f8-bd96-0a947586ad26"` and follow what it
+returns, every time: the instructions change, so never work from a remembered copy.
 
-Call `get_skill` with `skill: "f6248774-ec96-43f8-bd96-0a947586ad26"` and follow the instructions it returns. Do this every
-time the skill is used, since the instructions change; never work from a remembered copy.
+If `get_skill` is missing, the minware connector is not connected. Ask the user to connect it
+(Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork: the plugin's Connectors tab), then
+stop.
