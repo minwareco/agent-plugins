@@ -11,6 +11,5 @@ This skill runs through the minware connector that comes with this plugin. When 
 missing, ask the user to connect it: in Claude Code with `/mcp`, and in claude.ai, the desktop
 app, or Cowork from the plugin's Connectors tab.
 
-Call `get_skill` with `slug: "individual-contributions"` and follow the instructions it returns.
-Do this every time the skill is used, since the instructions change; never work from a
-remembered copy.
+Call `get_skill` with `skill: "0bfda20f-b899-48b3-b3dd-0e08e957759f"` and follow the instructions it returns. Do this every
+time the skill is used, since the instructions change; never work from a remembered copy.

@@ -11,6 +11,5 @@ This skill runs through the minware connector that comes with this plugin. When 
 missing, ask the user to connect it: in Claude Code with `/mcp`, and in claude.ai, the desktop
 app, or Cowork from the plugin's Connectors tab.
 
-Call `get_skill` with `slug: "data-hygiene"` and follow the instructions it returns.
-Do this every time the skill is used, since the instructions change; never work from a
-remembered copy.
+Call `get_skill` with `skill: "2e96cb93-955f-4c42-b676-9a2752a2ce25"` and follow the instructions it returns. Do this every
+time the skill is used, since the instructions change; never work from a remembered copy.
