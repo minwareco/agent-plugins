@@ -1,0 +1,12 @@
+{
+  "name": "minware",
+  "description": "Engineering analytics from minware: the minware MCP server and skills that run minware's analyses (data availability, data hygiene, AI agent efficiency, team contributions, project health) as reports.",
+  "author": {
+    "name": "minware",
+    "url": "https://www.minware.com"
+  },
+  "homepage": "https://www.minware.com",
+  "privacyPolicyUrl": "https://www.minware.com/privacy",
+  "license": "MIT",
+  "keywords": ["engineering-analytics", "metrics", "minware", "mcp"]
+}

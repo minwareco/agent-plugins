@@ -1,0 +1,15 @@
+{
+  "name": "minware",
+  "description": "minware plugins for Claude Code",
+  "owner": {
+    "name": "minware",
+    "url": "https://www.minware.com"
+  },
+  "plugins": [
+    {
+      "name": "minware",
+      "source": "./plugins/minware",
+      "description": "The minware MCP server and skills that run minware's analyses as reports."
+    }
+  ]
+}
