@@ -8,5 +8,6 @@
   "homepage": "https://www.minware.com",
   "privacyPolicyUrl": "https://www.minware.com/privacy",
   "license": "MIT",
-  "keywords": ["engineering-analytics", "metrics", "minware", "mcp"]
+  "keywords": ["engineering-analytics", "metrics", "minware", "mcp"],
+  "skills": ["./skills/", "./hand-written-skills/"]
 }
