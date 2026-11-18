@@ -34,8 +34,9 @@ name (for example, "run minware's data hygiene check for the platform team").
 
 ## Updates
 
-The skills under `skills/` and the list above are generated from minware's configuration, so they
-change as the analyses do.
+The skills under `skills/` and the entries between the markers in the list above are generated
+from minware's configuration, so they change as the analyses do. The entry after them is
+hand-written, in `hand-written-skills/`.
 Third-party marketplaces don't update automatically by default: run `/plugin marketplace update
 minware`, or turn on auto-update for the marketplace in `/plugin`.
 

@@ -20,8 +20,9 @@ Each plugin's README covers signing in and what the plugin does.
 
 The plugin manifests, READMEs, license, and icon are written here. The minware plugin's
 `skills/` folder and the list of skills in its README are generated from minware's configuration
-and rewritten on each release, so a change to a skill is made to the analysis it runs, not here. Hand-written skills are in
-`plugins/minware/hand-written-skills/` and the build does not touch them.
+and rewritten on each release, so a change to a skill is made to the analysis it runs, not here.
+Hand-written skills are in `plugins/minware/hand-written-skills/` and the build does not touch
+them.
 
 ## Support
 

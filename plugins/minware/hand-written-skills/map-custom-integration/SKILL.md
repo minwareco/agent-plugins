@@ -40,7 +40,7 @@ check it before the next.
    (not multipart), query `fileType` (`csv`, `json` or `jsonl`; required for json and jsonl),
    `dataTimestamp` and `filename`. The header is `Authorization: Bearer <API key>`, where the key
    is created by an organization owner with the Upload data scope. The MCP's own credential does
-   not work here. The object includes a curl example. Every record must carry the
+   not work here unless it is such a key. The object includes a curl example. Every record must carry the
    `streamFieldName` field set to one stream's `streamFieldValue`. Prefer JSON or JSONL: only
    JSON uploads are sampled in the next step. The response is `{ success: true, rowsLoaded }`.
    Ask the user to run the upload, or run it if they give you a key.
@@ -52,27 +52,33 @@ check it before the next.
    It is the source for every property not covered below.
 6. **Write the mapping.** Start from the guide's worked example (projects, work orders and
    people from one integration) and adapt its field names to the sampled records.
-7. **Preview.** Call `run_minql_relation` with `configOverride.customIntegrationMappings`, a list
-   of `{ integrationId, mapping }` entries. The preview is for superadmins only, and is refused
-   with `output: file` and for an integration with no upload. Read the rows: a null person or
-   project is an unresolved link, a null date is a failed cast, and duplicate rows are an id
-   collision. Fix the mapping and preview again.
+7. **Preview.** Call `run_minql_relation` with the required `relation` and `dateRange`, and
+   `configOverride.customIntegrationMappings`, a list of `{ integrationId, mapping }` entries.
+   Query the table the mapping maps into: `tickets.ticket` for a ticket mapping, `tickets.person`
+   or `tickets.project` for those tables, or the generic namespace table. Use a small relation
+   that selects the mapped properties, so problems show: a null person or project is an
+   unresolved link, a null date is a failed cast, and duplicate rows are an id collision. The
+   preview is for superadmins only, and is refused with `output: file` and for an integration
+   with no upload. The integration must be enabled; a disabled or minware-managed integration is
+   refused. Fix the mapping and preview again.
 8. **Save.** Call `set_custom_integration_mapping` with `integrationId` and `mapping` (the body
-   without `id` or `integrationId`). When a mapping is saved, it is first run over all of the
+   without `id` or `integrationId`; if sent they are overwritten). The integration must be
+   enabled; a disabled or minware-managed integration is refused. When a mapping is saved, it is first run over all of the
    integration's records; a failure is reported and nothing is saved. If the answer starts
    "Nothing was saved because the mapping is not valid:", each following line is `path: message`;
    fix each and save again. The result is `{ outcome, mapping }` with outcome `created`,
-   `updated`, `removed` or `notFound`.
+   `updated`, `removed` or `notFound`. The returned `mapping` includes the ids.
 9. **Read back.** Call `get_custom_integration` and check `mappingStatus.state` is `active`.
    Other states: `none`, `inactive`, `failing` (read `errors`), `managedByMinware`.
-10. **Revert or remove.** To revert, pass an entry's `mapping` from `previousMappings` (newest
-    first, each with `changedAt` and `changedByUserId`) to `set_custom_integration_mapping`. To
-    remove the mapping, pass `mapping: null`.
+10. **Revert or remove.** `previousMappings` is newest first (each entry has `mapping`,
+    `changedAt` and `changedByUserId`) and its first entry is the current mapping. To revert, pass
+    `previousMappings[1].mapping` (or an older entry's) to `set_custom_integration_mapping`;
+    entry 0 is what is saved now, and setting it changes nothing. To remove the mapping, pass `mapping: null`.
 
 ## Mapping conventions
 
 The mapping has `ticketMapping` with lists `sprint`, `project`, `board`, `teammember`, `ticket`,
-`person` and `team`. Each entry needs `sourceTableName`. Several entries in one list are unioned:
+`person` and `team`. Each entry needs `sourceTableName`; a `project` entry also needs `name`. Several entries in one list are unioned:
 make sure they do not contain duplicate object ids.
 
 - `key`: shown to people and matched against ticket keys in commits and branches.
