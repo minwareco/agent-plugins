@@ -7,7 +7,7 @@ description: "Check what data minware has loaded for the organization — which 
 
 # Data availability
 
-Call `get_skill` with `skill: "547d14f6-2e9c-4335-903d-cc6e22379851"` and follow what it
+Call `get_skill` with `skill: "66ea0330-208f-4d71-b115-df625acddd89"` and follow what it
 returns, every time: the instructions change, so never work from a remembered copy.
 
 If `get_skill` is missing, the minware connector is not connected. Ask the user to connect it
