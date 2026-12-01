@@ -8,8 +8,10 @@
   "plugins": [
     {
       "name": "minware",
+      "displayName": "minware",
       "source": "./plugins/minware",
-      "description": "The minware MCP server and skills that run minware's analyses as reports."
+      "description": "The minware MCP server and skills that run minware's analyses as reports.",
+      "category": "productivity"
     }
   ]
 }
