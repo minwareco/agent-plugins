@@ -51,6 +51,77 @@ change as the analyses do.
 Third-party marketplaces don't update automatically by default: run `/plugin marketplace update
 minware`, or turn on auto-update for the marketplace in `/plugin`.
 
+## Troubleshooting
+
+### Claude says the minware connector isn't connected
+
+The plugin adds the minware MCP server, but Claude can't use it until you sign in. Run `/mcp`,
+choose `minware`, and sign in. If `minware` isn't in the list, check that the plugin is installed
+and enabled in `/plugin`, then run `/reload-plugins`.
+
+### Sign-in says there is no minware account
+
+You signed in with an email address that has no minware account. Sign in with the address you use
+for minware, or sign up at [minware.com](https://www.minware.com) first, then run `/mcp` again.
+
+### Sign-in says Claude Code was not connected because none of your orgs allow report access
+
+Your account isn't a member of any minware organization that gives it access to reports. Ask an
+admin of your organization to add you, then sign in again from `/mcp`.
+
+### Claude is reading the wrong organization
+
+A connection reads one organization: the one you chose when you signed in. To switch, run `/mcp`,
+choose `minware`, clear its authentication, and sign in again, choosing the other organization.
+
+### Claude Code asks you to sign in again right after you connected
+
+If your organization requires two-factor authentication, minware can end the sign-in the first
+time you use the connection, so that you can set it up. Run `/mcp`, choose `minware`, and sign in
+again; you'll be asked to set up two-factor authentication if you haven't already.
+
+### Calls fail with "not a member of the org" or "this organization is disabled"
+
+You were removed from the organization you connected to, or its access to minware was turned off.
+Sign in again and choose another organization, or ask an admin of your organization.
+
+### Claude can't change your organization's settings, metrics, or users
+
+Connecting lets Claude read and save reports. Reading or changing how your organization's metrics,
+settings, and users are set up is open only to owners of the organization, and an owner is asked
+to approve that access the first time Claude uses it.
+
+### An analysis is taking a long time
+
+Each analysis runs in the minware cloud agent and can take up to an hour. Claude checks on the run
+about once a minute and tells you what it's doing. The first Human interventions analysis for an
+organization takes longer, because it first builds the classifier that labels prompts, which takes
+most of an hour on its own.
+
+The run goes on in the cloud if you close Claude Code. Ask for the same analysis again later, with
+the same target and dates, and Claude picks up the run in progress or the report it made.
+
+### An analysis returned a report from earlier
+
+When a report for the same analysis, target, and dates already exists, minware returns it rather
+than running the analysis again. Ask for a fresh analysis, for example "run it again with current
+data", to start a new run.
+
+### An analysis failed, timed out, or was cancelled
+
+Claude tells you the reason the run gives. Ask Claude to run it again. If it fails again, email
+support with the analysis you ran and the reason Claude gave.
+
+### An analysis finds no data, or the numbers look wrong
+
+Run **Data availability** to see which data sources minware has loaded for your organization and how
+current each one is, and **Data hygiene** to see which metrics can be trusted.
+
+Human interventions, Permission checks, Session context efficiency, and Tool efficiency read the
+telemetry that Claude Code sends to minware. If your organization doesn't send it yet, an owner can
+set it up by following
+[Claude Code Agent Telemetry Integration](https://www.minware.com/docs/integrations/agent-telemetry/claude).
+
 ## Support
 
 Email [support@minware.com](mailto:support@minware.com).

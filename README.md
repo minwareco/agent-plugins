@@ -14,7 +14,7 @@ Plugins from [minware](https://www.minware.com) for AI agents. Each plugin is a 
 /plugin install minware@minware
 ```
 
-Each plugin's README covers signing in and what the plugin does.
+Each plugin's README covers signing in, what the plugin does, and troubleshooting.
 
 ## Contributing
 
