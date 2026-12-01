@@ -11,19 +11,6 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-The report says what data minware has loaded for the organization:
-
-- which data sources are connected: tickets, git, and AI agent sessions;
-- how activity in each has trended over the run's dates, up to three years;
-- when each source's data starts and how current it is;
-- which repos and people actually have records.
-
-Reuse a recent report rather than checking again.
-
-## The run
-
 Data availability runs in the minware cloud agent, which saves its result as a minware report.
 
 1. **Choose the target.** It covers the whole organization and takes no target: leave `target` out.

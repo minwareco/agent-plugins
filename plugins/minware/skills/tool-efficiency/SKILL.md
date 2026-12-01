@@ -11,24 +11,6 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-The report looks at how AI coding agents use their tools:
-
-- tool calls that slow sessions down, such as slow tests, builds, hooks, and long MCP queries;
-- tool calls that fill the conversation with tokens, such as whole-file reads, verbose command
-  output, and large MCP pages;
-- tool calls that fail or repeat earlier work;
-- how widely MCP connectors, skills, and subagents are adopted.
-
-It covers the whole organization broken down by team, one team broken down by person, or one
-person. It shows tool overhead, execution time, result tokens, and their cost and how they changed,
-the tools and commands behind them, and adoption of connectors, skills, and delegation, then the
-findings: the specific recurring causes, each sized by the tool time, tokens, and cost its action
-item is expected to save, with an action item and real calls showing it.
-
-## The run
-
 Tool efficiency runs in the minware cloud agent, which saves its result as a minware report.
 
 1. **Choose the target.** It runs for one of: the whole organization (`target: { "objectType": "org" }`), team (`objectType: "team"`; The ids of one or more teams, from list_teams.), person (`objectType: "person"`; The id of one person.). Take the target from the user's question. When the question could mean more than one target, ask the user which one before starting the run; when it names none, use the whole organization.

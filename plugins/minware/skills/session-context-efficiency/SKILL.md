@@ -11,23 +11,6 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-The report measures how much of AI coding agents' cost goes to carrying conversation context:
-
-- the whole conversation read again on every model request;
-- sessions that run on across several unrelated tasks;
-- prompt-cache rebuilds after breaks, model switches, or mid-session changes;
-- heavy starting context from MCP servers, plugins, and instruction files;
-- background work.
-
-It covers the whole organization broken down by team, one team broken down by person, or one
-person. It shows how context size, cache reads and writes, and starting context drive cost and how
-they changed, then the findings: the specific recurring causes, each sized by the cost its action
-item is expected to save, with an action item and real sessions showing it.
-
-## The run
-
 Session context efficiency runs in the minware cloud agent, which saves its result as a minware report.
 
 1. **Choose the target.** It runs for one of: the whole organization (`target: { "objectType": "org" }`), team (`objectType: "team"`; The ids of one or more teams, from list_teams.), person (`objectType: "person"`; The id of one person.). Take the target from the user's question. When the question could mean more than one target, ask the user which one before starting the run; when it names none, use the whole organization.

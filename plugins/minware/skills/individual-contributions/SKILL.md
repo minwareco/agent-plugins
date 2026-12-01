@@ -11,23 +11,9 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-For each person on one team, the report shows:
-
-- their likely role and responsibilities;
-- how many of their working days show recorded activity;
-- the kinds of tickets they complete, by product area, task type, issue type, and epic, with
-  hand-offs between people;
-- the code they write and review, by repository and PR type;
-- the tickets they create;
-- how their work volume and role changed during the period.
-
 Choose the dates for what the report is for: the past year (`annual`) for performance reviews, the
 past quarter (`quarter`, the default) for strategic planning such as team composition or roadmap
 planning, or the past two weeks (`recent`) for manager one-on-ones.
-
-## The run
 
 Individual contributions runs in the minware cloud agent, which saves its result as a minware report.
 

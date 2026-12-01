@@ -11,21 +11,8 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-The report checks whether the organization, or one team of it, follows the practices that keep its
-engineering metrics accurate:
-
-- committing on branches;
-- merging through pull requests;
-- linking code to tickets;
-- giving tickets estimates, epics, sprints, assignees, and an in-progress status.
-
-It then rates how far each family of metrics can be trusted (🟢 Green, 🟡 Yellow, 🔴 Red), and later
-analyses reuse it. It presumes the data sources are connected: when that is in doubt, run the
+This analysis presumes the data sources are connected. When that is in doubt, run the
 data-availability skill first.
-
-## The run
 
 Data hygiene runs in the minware cloud agent, which saves its result as a minware report.
 

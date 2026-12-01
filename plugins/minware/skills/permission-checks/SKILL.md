@@ -11,25 +11,6 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-The report counts the times people are stopped to allow or refuse an action while AI coding agents
-work: permission prompts they answer, and actions a rule or auto mode blocked that they then allow
-in a typed reply. It covers the whole organization broken down by team, one team broken down by
-person, or one person, and shows:
-
-- the manual permission rate (permission checks for each prompt a person typed) and how it changed;
-- the checks, approvals, and denials by kind of tool, tool, and shell command;
-- the findings, each sized by the checks its action item is expected to remove, with the rule
-  written out and real sessions showing it:
-  - tools approved nearly every time, which can be allowed outright;
-  - allow rules for the safest and most accepted commands of the tools with the most checks;
-  - tools refused often;
-  - rules that are not shared across a team;
-  - blocked actions that are always allowed in the next prompt.
-
-## The run
-
 Permission checks runs in the minware cloud agent, which saves its result as a minware report.
 
 1. **Choose the target.** It runs for one of: the whole organization (`target: { "objectType": "org" }`), team (`objectType: "team"`; The ids of one or more teams, from list_teams.), person (`objectType: "person"`; The id of one person.). Take the target from the user's question. When the question could mean more than one target, ask the user which one before starting the run; when it names none, use the whole organization.

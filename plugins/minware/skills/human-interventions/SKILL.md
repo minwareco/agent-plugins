@@ -11,19 +11,6 @@ This skill uses the tools of the minware connector. If they are missing, the con
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
 
-## What the report covers
-
-The report counts the times people have to step in while AI coding agents work: approving routine
-steps, correcting mistakes, redirecting the approach, changing requirements, testing, supplying
-information, relaying review or CI feedback, or fixing the environment. It covers the whole
-organization broken down by team, one team broken down by person, or one person, and shows:
-
-- the overall intervention rate and how it changed;
-- the interventions by kind and by cause;
-- the findings: the specific recurring causes, each sized by the interventions its action item is
-  expected to remove, with an action item and three real sessions showing the events that led up to
-  it and why the action would have prevented it.
-
 ## Before the run
 
 This analysis reads the labels of the organization's `promptIntent` classifier, which the
