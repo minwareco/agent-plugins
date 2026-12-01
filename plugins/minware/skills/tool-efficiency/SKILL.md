@@ -1,6 +1,6 @@
 ---
 name: tool-efficiency
-description: "Analyze how AI coding agents use their tools — which tool calls slow sessions down (slow tests, builds, hooks, long MCP queries), which fill the conversation with tokens (whole-file reads, verbose command output, large MCP pages), which fail or repeat earlier work, and how widely MCP connectors, skills and subagents are adopted — for the whole organization (broken down by team), one team (by person) or one person, over the past year, the past quarter (the default) or the past two weeks, and turn it into findings with action items that make sessions faster and cheaper and spread the tools that work. It shows tool overhead, execution time, result tokens and their cost and how they changed, the tools and commands behind them, and adoption of connectors, skills and delegation, then the specific recurring causes, each sized by the tool time, tokens and cost its action item is expected to save, with an action item and real calls showing it, and saves it as a minware report. Use this whenever the user asks about agent tool usage, slow or expensive agent sessions, token usage or context bloat, tool call overhead, which MCP servers or skills people use, subagent or delegation adoption, or how to make Claude Code faster or cheaper for an organization, team or person, even when the user does not say \"tool\"."
+description: "Analyze how AI coding agents use their tools, such as which calls slow sessions down (slow tests, builds, hooks, long MCP queries), fill the conversation with tokens (whole-file reads, verbose output, large MCP pages), or fail, and how widely MCP connectors, skills, and subagents are adopted, for an organization, team, or person, and turn it into findings with action items that make sessions faster and cheaper and spread the tools that work, saved as a minware report. Use this whenever the user asks about agent tool usage, slow or expensive agent sessions, token usage or context bloat, tool call overhead, which MCP servers or skills people use, subagent or delegation adoption, or how to make Claude Code faster or cheaper for an organization, team, or person, even when the user does not say \"tool\"."
 ---
 
 <!-- This entire file is generated from minware's internal configuration. Edit that configuration rather than this file, which is replaced on each release. -->
@@ -10,6 +10,24 @@ description: "Analyze how AI coding agents use their tools — which tool calls 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
+
+## What the report covers
+
+The report looks at how AI coding agents use their tools:
+
+- tool calls that slow sessions down, such as slow tests, builds, hooks, and long MCP queries;
+- tool calls that fill the conversation with tokens, such as whole-file reads, verbose command
+  output, and large MCP pages;
+- tool calls that fail or repeat earlier work;
+- how widely MCP connectors, skills, and subagents are adopted.
+
+It covers the whole organization broken down by team, one team broken down by person, or one
+person. It shows tool overhead, execution time, result tokens, and their cost and how they changed,
+the tools and commands behind them, and adoption of connectors, skills, and delegation, then the
+findings: the specific recurring causes, each sized by the tool time, tokens, and cost its action
+item is expected to save, with an action item and real calls showing it.
+
+## The run
 
 Tool efficiency runs in the minware cloud agent, which saves its result as a minware report.
 

@@ -1,6 +1,6 @@
 ---
 name: data-availability
-description: "Check what data minware has loaded for the organization — which data sources (tickets, git, AI agent sessions) are connected, how activity has trended over the last year (or three years on request), when each source's data starts and how current it is, and which repos and people actually have records — then save the findings as a minware report and reuse that report instead of re-checking. Use this whenever the user asks whether data is loaded, connected, synced, ingested, complete or missing, how far back the data goes, which repos/teams/people are covered, why a metric or dashboard looks empty or lower than expected, or before any analysis whose answer depends on data being present. Use it even when the user does not say \"data availability\", and whenever a minware tool returns no rows and you are tempted to conclude that the data does not exist."
+description: "Check which data sources minware has loaded for the organization (tickets, git, and AI agent sessions), how far back and how current each one is, and which repos and people have records, and save the findings as a minware report that later checks reuse. Use this whenever the user asks whether data is loaded, connected, synced, ingested, complete, or missing, how far back the data goes, which repos, teams, or people are covered, or why a metric or dashboard looks empty or lower than expected, and before any analysis whose answer depends on the data being present, even when the user does not say \"data availability\". Use it too whenever a minware tool returns no rows and you are tempted to conclude that the data does not exist."
 ---
 
 <!-- This entire file is generated from minware's internal configuration. Edit that configuration rather than this file, which is replaced on each release. -->
@@ -10,6 +10,19 @@ description: "Check what data minware has loaded for the organization — which 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
+
+## What the report covers
+
+The report says what data minware has loaded for the organization:
+
+- which data sources are connected: tickets, git, and AI agent sessions;
+- how activity in each has trended over the run's dates, up to three years;
+- when each source's data starts and how current it is;
+- which repos and people actually have records.
+
+Reuse a recent report rather than checking again.
+
+## The run
 
 Data availability runs in the minware cloud agent, which saves its result as a minware report.
 

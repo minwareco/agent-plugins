@@ -1,6 +1,6 @@
 ---
 name: permission-checks
-description: "Analyze how often people are stopped to allow or refuse an action while AI coding agents work — permission prompts they answer, and actions a rule or auto mode blocked that they then allow in a typed reply — for the whole organization (broken down by team), one team (by person) or one person, over the past year, the past quarter (the default) or the past two weeks, and turn it into findings with action items that remove the checks nobody reads. It shows the manual permission rate (permission checks for each prompt a person typed), how it changed, and the checks, approvals and denials by kind of tool, tool and shell command, then the findings: tools approved nearly every time that can be allowed outright, allow rules for the safest and most accepted commands of the tools with the most checks, tools refused often, rules that are not shared across a team, and blocked actions that are always allowed in the next prompt, each sized by the checks its action item is expected to remove, with the rule written out and real sessions showing it, and saves it as a minware report. Use this whenever the user asks about permission prompts, permission fatigue, approvals or denials of tool calls, allow lists or deny lists, permission modes, auto mode blocking actions, sandboxing agents, or what to put in Claude Code's permission settings for an organization, team or person, even when the user does not say \"permission check\"."
+description: "Analyze how often people are stopped to allow or refuse an action while AI coding agents work, at permission prompts and when a rule or auto mode blocks an action, for an organization, team, or person, and turn it into findings with action items, such as allow rules, that remove the checks nobody reads, saved as a minware report. Use this whenever the user asks about permission prompts, permission fatigue, approvals or denials of tool calls, allow lists or deny lists, permission modes, auto mode blocking actions, sandboxing agents, or what to put in Claude Code's permission settings for an organization, team, or person, even when the user does not say \"permission check\"."
 ---
 
 <!-- This entire file is generated from minware's internal configuration. Edit that configuration rather than this file, which is replaced on each release. -->
@@ -10,6 +10,25 @@ description: "Analyze how often people are stopped to allow or refuse an action 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
 connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
 the plugin's Connectors tab), then stop.
+
+## What the report covers
+
+The report counts the times people are stopped to allow or refuse an action while AI coding agents
+work: permission prompts they answer, and actions a rule or auto mode blocked that they then allow
+in a typed reply. It covers the whole organization broken down by team, one team broken down by
+person, or one person, and shows:
+
+- the manual permission rate (permission checks for each prompt a person typed) and how it changed;
+- the checks, approvals, and denials by kind of tool, tool, and shell command;
+- the findings, each sized by the checks its action item is expected to remove, with the rule
+  written out and real sessions showing it:
+  - tools approved nearly every time, which can be allowed outright;
+  - allow rules for the safest and most accepted commands of the tools with the most checks;
+  - tools refused often;
+  - rules that are not shared across a team;
+  - blocked actions that are always allowed in the next prompt.
+
+## The run
 
 Permission checks runs in the minware cloud agent, which saves its result as a minware report.
 
