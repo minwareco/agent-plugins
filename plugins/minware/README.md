@@ -29,18 +29,18 @@ name (for example, "run minware's data hygiene check for the platform team").
   - "Which teams aren't linking their pull requests to tickets?"
 - **Human interventions** (`/minware:human-interventions`): Analyze how often people have to step in while AI coding agents work, such as approving routine steps, correcting mistakes, redirecting the approach, changing requirements, testing, supplying information, relaying review or CI feedback, or fixing the environment, for an organization, team, or person, and turn it into findings with action items that would let agents run further on their own, saved as a minware report.
   - "How often do people on the platform team have to step in while Claude Code works, and why?"
-  - "What should we add to CLAUDE.md so our coding agents need fewer corrections?"
+  - "Which corrections do our engineers make to Claude Code most often, and what would prevent them?"
 - **Individual contributions** (`/minware:individual-contributions`): Show what each person on one team contributes, including their likely role, the tickets they complete and create, the code they write and review, and how their work changed, and save it as a minware report for that team.
   - "Who does what on the payments team, and how has that changed this quarter?"
   - "Give me material for my one-on-ones with each person on my team."
 - **Permission checks** (`/minware:permission-checks`): Analyze how often people are stopped to allow or refuse an action while AI coding agents work, at permission prompts and when a rule or auto mode blocks an action, for an organization, team, or person, and turn it into findings with action items, such as allow rules, that remove the checks nobody reads, saved as a minware report.
   - "Which permission prompts do our engineers approve nearly every time?"
-  - "What allow rules should we add to our Claude Code settings to cut down on permission prompts?"
+  - "Which allow rules should we roll out to the platform team to cut down on permission prompts?"
 - **Session context efficiency** (`/minware:session-context-efficiency`): Analyze how much of AI coding agents' cost goes to carrying conversation context, such as sessions that run on across unrelated tasks, prompt-cache rebuilds after breaks or model switches, and heavy starting context from MCP servers, plugins, and instruction files, for an organization, team, or person, and turn it into findings with action items that make sessions cheaper, saved as a minware report.
   - "How much of our Claude Code spend goes to carrying conversation context?"
-  - "Are long sessions or our MCP servers making our agents more expensive?"
+  - "Are long sessions or our MCP servers making the platform team's agents more expensive?"
 - **Tool efficiency** (`/minware:tool-efficiency`): Analyze how AI coding agents use their tools, such as which calls slow sessions down (slow tests, builds, hooks, long MCP queries), fill the conversation with tokens (whole-file reads, verbose output, large MCP pages), or fail, and how widely MCP connectors, skills, and subagents are adopted, for an organization, team, or person, and turn it into findings with action items that make sessions faster and cheaper and spread the tools that work, saved as a minware report.
-  - "Which tool calls slow down our Claude Code sessions or fill them with tokens?"
+  - "Which tool calls slow down our engineers' Claude Code sessions or fill them with tokens?"
   - "How widely are MCP connectors, skills, and subagents used across the organization?"
 <!-- skills:end -->
 
