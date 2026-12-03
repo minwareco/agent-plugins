@@ -51,6 +51,17 @@ change as the analyses do.
 Third-party marketplaces don't update automatically by default: run `/plugin marketplace update
 minware`, or turn on auto-update for the marketplace in `/plugin`.
 
+## What this plugin does with your data
+
+The plugin connects only to app.minware.com, through the minware MCP server at
+`https://app.minware.com/api/mcp`, which it uses only to read your organization's minware data and
+reports and to run analyses. Each analysis runs in minware's cloud agent, in minware's own
+infrastructure, acting as you with your access to the organization, and with no web access. The
+agent uses Anthropic's API as its model provider. The result is saved as a minware report in your
+organization, which every member can see and edit, and minware keeps a record of each run,
+including its prompts, tool calls, and model responses. For details, see
+[minware.com/docs/mcp](https://minware.com/docs/mcp).
+
 ## Troubleshooting
 
 ### Claude says the minware connector isn't connected
