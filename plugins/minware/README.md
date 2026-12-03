@@ -58,8 +58,9 @@ The plugin connects only to app.minware.com, through the minware MCP server at
 reports and to run analyses. Each analysis runs in minware's cloud agent, in minware's own
 infrastructure, acting as you with your access to the organization, and with no web access. The
 agent uses Anthropic's API as its model provider. The result is saved as a minware report in your
-organization, which every member can see and edit, and minware keeps a record of each run,
-including its prompts, tool calls, and model responses. For details, see
+organization, which every member can see and edit, including a report about a single team or
+person, and minware keeps a record of each run, including its prompts, tool calls, and model
+responses. For details, see
 [minware.com/docs/mcp](https://minware.com/docs/mcp).
 
 ## Troubleshooting
