@@ -1,6 +1,6 @@
 {
   "name": "minware",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Engineering analytics from minware: the minware MCP server and skills that run minware's analyses (data availability, data hygiene, team contributions, and how AI coding agents use their tools and context, how often people step in, and how often agents stop for permission) as reports.",
   "author": {
     "name": "minware",
