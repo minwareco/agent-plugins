@@ -33,6 +33,9 @@ name (for example, "run minware's data hygiene check for the platform team").
 - **Individual contributions** (`/minware:individual-contributions`): Show what each person on one team contributes, including their likely role, the tickets they complete and create, the code they write and review, and how their work changed, and save it as a minware report for that team.
   - "Who does what on the payments team, and how has that changed this quarter?"
   - "Give me material for my one-on-ones with each person on my team."
+- **Set up minware** (`/minware:onboard`): Set up minware for a new organization from the coding agent: connect the team's git provider (GitHub, GitLab, Bitbucket or Azure Repos), its ticketing tool (Jira, Linear or Azure Boards, or skip it and hear what that leaves out), and the AI coding agent's telemetry to minware (OpenTelemetry for Claude Code or Codex), checking each connection as it goes and saying which minware reports each source unlocks.
+  - "Help me set up minware and connect our GitHub and Jira."
+  - "I just installed the minware plugin. What should I do next?"
 - **Permission checks** (`/minware:permission-checks`): Analyze how often people are stopped to allow or refuse an action while AI coding agents work, at permission prompts and when a rule or auto mode blocks an action, for an organization, team, or person, and turn it into findings with action items, such as allow rules, that remove the checks nobody reads, saved as a minware report.
   - "Which permission prompts do our engineers approve nearly every time?"
   - "Which allow rules should we roll out to the platform team to cut down on permission prompts?"
