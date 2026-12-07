@@ -6,7 +6,7 @@
     "name": "minware",
     "url": "https://www.minware.com"
   },
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://www.minware.com",
   "privacyPolicyUrl": "https://www.minware.com/privacy",
   "license": "MIT",
