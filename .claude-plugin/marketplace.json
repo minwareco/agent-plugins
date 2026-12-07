@@ -9,7 +9,7 @@
     {
       "name": "minware",
       "displayName": "minware",
-      "source": "./plugins/minware",
+      "source": "./",
       "description": "The minware MCP server and skills that run minware's analyses as reports.",
       "category": "productivity"
     }
