@@ -1,23 +1,43 @@
-# minware plugin for Claude Code
+# minware plugin
 
 [minware](https://www.minware.com) measures how engineering work gets done, across tickets, code,
-and AI coding agents. This plugin connects Claude Code to the minware MCP server and adds skills
-that run minware's analyses for you. Each analysis runs in the minware cloud agent and saves its
-result as a minware report, which Claude then walks you through.
+and AI coding agents. This plugin connects your coding agent (Claude Code, Codex, claude.ai, the
+Claude desktop app, or Cowork) to the minware MCP server and adds skills that run minware's
+analyses. Each analysis runs in minware's cloud agent and saves its result as a minware report,
+which your agent then walks you through.
 
-## Install
+## Install and sign in
+
+You need a minware account with access to reports.
+
+### Claude Code
 
 ```
 /plugin marketplace add minwareco/agent-plugins
 /plugin install minware@minware
 ```
 
-Then run `/mcp`, choose `minware`, and sign in with your minware account. You need a minware
-account with access to reports.
+Then run `/mcp`, choose `minware`, and sign in with your minware account.
+
+### Codex
+
+```
+codex plugin marketplace add minwareco/agent-plugins
+codex plugin add minware@minware
+codex mcp login minware
+```
+
+The last command opens a minware sign-in in your browser.
+
+### claude.ai, the Claude desktop app, and Cowork
+
+1. Open **Customize > Plugins**.
+2. Choose **Add > Add marketplace**, enter `minwareco/agent-plugins`, and add the minware plugin.
+3. Open the plugin's **Connectors** tab and connect minware.
 
 ## Skills
 
-Claude uses these skills on its own when your question calls for one, or you can ask for one by
+Your agent uses these skills on its own when your question calls for one, or you can ask for one by
 name (for example, "run minware's data hygiene check for the platform team").
 
 <!-- skills:start -->
@@ -51,8 +71,11 @@ name (for example, "run minware's data hygiene check for the platform team").
 
 The skills under `skills/` and the list above are generated from minware's configuration, so they
 change as the analyses do.
-Third-party marketplaces don't update automatically by default: run `/plugin marketplace update
-minware`, or turn on auto-update for the marketplace in `/plugin`.
+To get the latest version:
+
+- Claude Code: run `/plugin marketplace update minware`, or turn on auto-update for the
+  marketplace in `/plugin`.
+- Codex: run `codex plugin marketplace upgrade minware`.
 
 ## What this plugin does with your data
 
@@ -60,61 +83,71 @@ The plugin connects only to app.minware.com, through the minware MCP server at
 `https://app.minware.com/api/mcp`, which it uses only to read your organization's minware data and
 reports and to run analyses. Each analysis runs in minware's cloud agent, in minware's own
 infrastructure, acting as you with your access to the organization, and with no web access. The
-agent uses Anthropic's API as its model provider. The result is saved as a minware report in your
-organization, which every member can see and edit, including a report about a single team or
-person, and minware keeps a record of each run, including its prompts, tool calls, and model
-responses. For details, see
+minware cloud agent (not your own agent) uses Anthropic's API as its model provider. The result is
+saved as a minware report in your organization, which every member can see and edit, including a
+report about a single team or person, and minware keeps a record of each run, including its prompts,
+tool calls, and model responses. For details, see
 [minware.com/docs/mcp](https://minware.com/docs/mcp).
 
 ## Troubleshooting
 
-### Claude says the minware connector isn't connected
+### Your agent says the minware connector isn't connected
 
-The plugin adds the minware MCP server, but Claude can't use it until you sign in. Run `/mcp`,
-choose `minware`, and sign in. If `minware` isn't in the list, check that the plugin is installed
-and enabled in `/plugin`, then run `/reload-plugins`.
+The plugin adds the minware MCP server, but your agent can't use it until you sign in. In Claude
+Code, run `/mcp`, choose `minware`, and sign in. In Codex, run `codex mcp login minware`. If
+`minware` isn't in the list, check that the plugin is installed and enabled: in Claude Code, look
+in `/plugin` and then run `/reload-plugins`; in Codex, run `codex plugin list` and then start a
+new session.
 
 ### Sign-in says there is no minware account
 
 You signed in with an email address that has no minware account. Sign in with the address you use
-for minware, or sign up at [minware.com](https://www.minware.com) first, then run `/mcp` again.
+for minware, or sign up at [minware.com](https://www.minware.com) first, then sign in again: in
+Claude Code, run `/mcp`, choose `minware`, and sign in; in Codex, run `codex mcp logout minware`,
+then `codex mcp login minware`.
 
-### Sign-in says Claude Code was not connected because none of your orgs allow report access
+### Sign-in says your agent was not connected because none of your orgs allow report access
 
 Your account isn't a member of any minware organization that gives it access to reports. Ask an
-admin of your organization to add you, then sign in again from `/mcp`.
+admin of your organization to add you, then sign in again: in Claude Code, run `/mcp`, choose
+`minware`, and sign in; in Codex, run `codex mcp logout minware`, then `codex mcp login minware`.
 
-### Claude is reading the wrong organization
+### Your agent is reading the wrong organization
 
-A connection reads one organization: the one you chose when you signed in. To switch, run `/mcp`,
-choose `minware`, clear its authentication, and sign in again, choosing the other organization.
+A connection reads one organization: the one you chose when you signed in. To switch, sign in again
+and choose the other organization. In Claude Code, run `/mcp`, choose `minware`, clear its
+authentication, and sign in. In Codex, run `codex mcp logout minware`, then
+`codex mcp login minware`.
 
-### Claude Code asks you to sign in again right after you connected
+### Your agent asks you to sign in again right after you connected
 
-If your organization requires two-factor authentication, minware can end the sign-in the first
-time you use the connection, so that you can set it up. Run `/mcp`, choose `minware`, and sign in
-again; you'll be asked to set up two-factor authentication if you haven't already.
+If your organization requires two-factor authentication, minware can end the sign-in the first time
+you use the connection, so that you can set it up. In Claude Code, run `/mcp`, choose `minware`, and
+sign in again. In Codex, run `codex mcp logout minware`, then `codex mcp login minware`. You'll be
+asked to set up two-factor authentication if you haven't already.
 
 ### Calls fail with "not a member of the org" or "this organization is disabled"
 
 You were removed from the organization you connected to, or its access to minware was turned off.
-Sign in again and choose another organization, or ask an admin of your organization.
+Sign in again and choose another organization (in Claude Code, run `/mcp`, choose `minware`,
+clear its authentication, and sign in; in Codex, run `codex mcp logout minware`, then
+`codex mcp login minware`), or ask an admin of your organization.
 
-### Claude can't change your organization's settings, metrics, or users
+### Your agent can't change your organization's settings, metrics, or users
 
-Connecting lets Claude read and save reports. Reading or changing how your organization's metrics,
-settings, and users are set up is open only to owners of the organization, and an owner is asked
-to approve that access the first time Claude uses it.
+Connecting lets your agent read and save reports. Reading or changing how your organization's
+metrics, settings, and users are set up is open only to owners of the organization, and an owner
+is asked to approve that access the first time your agent uses it.
 
 ### An analysis is taking a long time
 
-Each analysis runs in the minware cloud agent and can take up to an hour. Claude checks on the run
-about once a minute and tells you what it's doing. The first Human interventions analysis for an
+Each analysis runs in the minware cloud agent and can take up to an hour. Your agent checks on the
+run about once a minute and tells you what it's doing. The first Human interventions analysis for an
 organization takes longer, because it first builds the classifier that labels prompts, which takes
 most of an hour on its own.
 
-The run goes on in the cloud if you close Claude Code. Ask for the same analysis again later, with
-the same target and dates, and Claude picks up the run in progress or the report it made.
+The run goes on in the cloud if you close your agent. Ask for the same analysis again later, with
+the same target and dates, and your agent picks up the run in progress or the report it made.
 
 ### An analysis returned a report from earlier
 
@@ -124,8 +157,8 @@ data", to start a new run.
 
 ### An analysis failed, timed out, or was cancelled
 
-Claude tells you the reason the run gives. Ask Claude to run it again. If it fails again, email
-support with the analysis you ran and the reason Claude gave.
+Your agent tells you the reason the run gives. Ask it to run the analysis again. If it fails
+again, email support with the analysis you ran and the reason your agent gave.
 
 ### An analysis finds no data, or the numbers look wrong
 
@@ -133,9 +166,10 @@ Run **Data availability** to see which data sources minware has loaded for your 
 current each one is, and **Data hygiene** to see which metrics can be trusted.
 
 Human interventions, Permission checks, Session context efficiency, and Tool efficiency read the
-telemetry that Claude Code sends to minware. If your organization doesn't send it yet, an owner can
-set it up by following
-[Claude Code Agent Telemetry Integration](https://www.minware.com/docs/integrations/agent-telemetry/claude).
+telemetry that Claude Code sends to minware. Sessions from Codex and other agents are not analyzed
+by them yet. If your organization doesn't send Claude Code's telemetry yet, an owner can set it up
+by following [Claude Code Agent Telemetry
+Integration](https://www.minware.com/docs/integrations/agent-telemetry/claude).
 
 ## Contributing
 
