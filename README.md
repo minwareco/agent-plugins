@@ -31,8 +31,8 @@ The last command opens a minware sign-in in your browser.
 
 ### claude.ai, the Claude desktop app, and Cowork
 
-1. Open **Customize ❭ Plugins**.
-2. Choose **Add ❭ Add marketplace**, enter `minwareco/agent-plugins`, and add the minware plugin.
+1. Open **Customize > Plugins**.
+2. Choose **Add > Add marketplace**, enter `minwareco/agent-plugins`, and add the minware plugin.
 3. Open the plugin's **Connectors** tab and connect minware.
 
 ## Skills
@@ -71,7 +71,7 @@ name (for example, "run minware's data hygiene check for the platform team").
 
 The skills under `skills/` and the list above are generated from minware's configuration, so they
 change as the analyses do.
-Third-party marketplaces don't update automatically by default:
+To get the latest version:
 
 - Claude Code: run `/plugin marketplace update minware`, or turn on auto-update for the
   marketplace in `/plugin`.
