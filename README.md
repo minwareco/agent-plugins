@@ -177,8 +177,8 @@ The plugin manifests, README, license, and icon are written here. The `skills/` 
 list of skills in this README are generated from minware's configuration and rewritten on each
 release, so a change to a skill is made to the analysis it runs, not here.
 
-The icon is kept twice, at `.claude-plugin/icon.png` for Claude's plugin directory, which requires it
-there, and at `assets/logo.png` for the other tools' manifests, so a new logo replaces both.
+The plugin's icon is kept in two places, one for Claude's plugin directory and one for the other
+tools' manifests, so a new logo replaces both.
 
 ## Support
 
