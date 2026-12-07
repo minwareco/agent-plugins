@@ -8,8 +8,9 @@ description: "Show what each person on one team contributes, including their lik
 # Individual contributions
 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
-connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
-the plugin's Connectors tab), then stop.
+connected: ask the user to connect it, then stop. In Claude Code, run `/mcp` and sign in to minware.
+In Codex, run `codex mcp login minware` in a terminal. In claude.ai, the desktop app, or Cowork,
+open the plugin's Connectors tab.
 
 Choose the dates for what the report is for: the past year (`annual`) for performance reviews, the
 past quarter (`quarter`, the default) for strategic planning such as team composition or roadmap

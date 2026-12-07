@@ -8,8 +8,9 @@ description: "Set up minware for a new organization from the coding agent: conne
 # Set up minware
 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
-connected: ask the user to connect it (Claude Code: `/mcp`; claude.ai, the desktop app, or Cowork:
-the plugin's Connectors tab), then stop.
+connected: ask the user to connect it, then stop. In Claude Code, run `/mcp` and sign in to minware.
+In Codex, run `codex mcp login minware` in a terminal. In claude.ai, the desktop app, or Cowork,
+open the plugin's Connectors tab.
 
 This skill walks the user through connecting the organization's data to minware: their git
 provider, their ticketing tool, and the telemetry of the coding agent they are using now. Keep
@@ -34,8 +35,8 @@ Ask, with the choices "Yes" and "No":
 > create the API key that telemetry needs. If you aren't one, you can still read along, but an
 > owner will have to run this.
 
-- **No.** Stop, and tell the user: "No problem. Come back and run `/minware:onboard` once you've
-  connected with your organization's minware owner."
+- **No.** Stop, and tell the user: "No problem. Come back and ask me to set up minware again
+  once you've connected with your organization's minware owner."
 - **Yes.** Go on.
 
 Then call `list_integrations`. It gives the organization the minware connection is signed in to,
