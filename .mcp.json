@@ -7,7 +7,7 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "authorizationUrl": "https://auth.minware.com/authorize",
+            "authorizationUrl": "https://auth.minware.com/authorize?resource=https%3A%2F%2Fapp.minware.com%2Fapi%2Fmcp&scope=offline_access%20read%3Areports%20write%3Areports",
             "tokenUrl": "https://auth.minware.com/oauth/token",
             "client": { "mode": "cimd" }
           }
