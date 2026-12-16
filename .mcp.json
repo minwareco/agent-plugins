@@ -2,7 +2,17 @@
   "mcpServers": {
     "minware": {
       "type": "http",
-      "url": "https://app.minware.com/api/mcp"
+      "url": "https://app.minware.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.minware.com/authorize",
+            "tokenUrl": "https://auth.minware.com/oauth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
     }
   }
 }
