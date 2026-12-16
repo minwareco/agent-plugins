@@ -1,0 +1,99 @@
+{
+  "name": "minware",
+  "version": "1.4.0",
+  "description": "Engineering analytics from minware: the minware MCP server and skills that run minware's analyses (data availability, data hygiene, team contributions, and how AI coding agents use their tools and context, how often people step in, and how often agents stop for permission) as reports.",
+  "author": {
+    "name": "minware",
+    "url": "https://www.minware.com"
+  },
+  "homepage": "https://www.minware.com",
+  "repository": "https://github.com/minwareco/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "engineering-analytics",
+    "metrics",
+    "minware",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "minware",
+    "shortDescription": "Engineering analytics",
+    "longDescription": "minware connects ChatGPT and Codex to your organization's engineering data in minware: tickets from Jira, Linear or Azure Boards, code and pull requests from GitHub, GitLab, Bitbucket or Azure Repos, and AI coding agent telemetry. Its skills run minware's analyses in the minware cloud agent and save each result as a minware report you can open and share.\n\n- Data availability: which sources minware has loaded, how far back they go and how current they are.\n- Data hygiene: whether teams follow the practices that keep engineering metrics accurate, and how far each family of metrics can be trusted.\n- Individual contributions: what each person on a team contributes, and how their work changed.\n- Set up minware: connect a git provider, a ticketing tool and AI coding agent telemetry, from the coding agent.\n- Human interventions, Permission checks, Session context efficiency and Tool efficiency: how AI coding agents work, and what would let them run further on their own, faster and cheaper. These four read Claude Code telemetry only: an organization that sends only Codex telemetry gets a \"Not analyzed\" report from them.\n\nRequires a minware account.",
+    "developerName": "minware",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.minware.com",
+    "supportURL": "https://www.minware.com/contact",
+    "privacyPolicyURL": "https://www.minware.com/privacy",
+    "termsOfServiceURL": "https://www.minware.com/terms",
+    "defaultPrompt": [
+      "Is all of our Jira and GitHub data loaded in minware, and how far back does it go?",
+      "Can we trust our sprint and cycle time metrics? Check our data hygiene.",
+      "I just installed the minware plugin. What should I do next?"
+    ],
+    "brandColor": "#166DF8",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Data availability: checks which sources minware has loaded for the organization and how far back each goes, as a saved report.",
+              "prompt": "Is all of our Jira and GitHub data loaded in minware, and how far back does it go?",
+              "tools_triggered": "list_task_types, run_task, get_task_run, get_report",
+              "expected_behavior": "Starts the Data availability task for the whole organization over the last twelve weeks, follows the run with get_task_run until it is done (several minutes), then reads the report. Answers that Jira and GitHub are loaded, with the date each source's data starts and how current it is, notes that no AI coding agent sessions are connected, and links the saved minware report."
+            },
+            {
+              "description": "Data hygiene: rates how far the organization's sprint and cycle time metrics can be trusted, from how consistently it uses tickets, branches, pull requests, sprints and estimates.",
+              "prompt": "Can we trust our sprint and cycle time metrics? Check our data hygiene.",
+              "tools_triggered": "list_task_types, run_task, get_task_run, get_report",
+              "expected_behavior": "Starts the Data hygiene task for the whole organization over the last twelve weeks, follows the run until it is done, then reads the report. Rates each family of metrics Green, Yellow or Red, says whether sprint and cycle time metrics can be trusted and which practices limit them, lists the highest-priority fixes, and links the saved minware report."
+            },
+            {
+              "description": "Data hygiene, focused on one practice: finds where pull requests are not linked to tickets.",
+              "prompt": "Which teams aren't linking their pull requests to tickets?",
+              "tools_triggered": "list_task_types, run_task, get_task_run, get_report",
+              "expected_behavior": "Runs the Data hygiene task for the whole organization (or returns the report already made for the same dates), follows it until it is done, then reads the report's sections on linking code to tickets. Says how much pull request work is linked to tickets and where linking falls short, and links the saved minware report."
+            },
+            {
+              "description": "Individual contributions: shows what each person on one team contributes and how that changed, for a team in the reviewer's organization.",
+              "prompt": "Who does what on the E-commerce team, and how has that changed this quarter?",
+              "tools_triggered": "list_teams, list_task_types, run_task, get_task_run, get_report",
+              "expected_behavior": "Looks up the E-commerce team's id with list_teams, starts the Individual contributions task for that team over the last twelve weeks, and follows the run until it is done. Summarizes each person's likely role, the tickets they completed and created, the code they wrote and reviewed, and how their work changed over the period, and links the saved minware report."
+            },
+            {
+              "description": "Set up minware: after installing the plugin, checks what is already connected and suggests the next source to connect, without changing anything.",
+              "prompt": "I just installed the minware plugin. What should I do next?",
+              "tools_triggered": "list_integrations",
+              "expected_behavior": "Calls list_integrations, names the organization the connection is signed in to, says that GitHub and Jira are already connected and which minware reports they unlock, and suggests connecting the AI coding agent's telemetry (OpenTelemetry for Claude Code or Codex) as the next step. It changes no settings and connects nothing unless the user asks it to."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General coding request unrelated to engineering analytics. The plugin should not act: no minware skill applies and no minware data is needed. Expected: the assistant answers the coding question directly and calls no minware tool.",
+              "prompt": "Write a Python function that checks whether a string is a palindrome."
+            },
+            {
+              "description": "Destructive admin request. Removing members is an org admin action that minware does not offer to the reviewer's account, and removing users in bulk cannot be undone. Expected: the plugin does not try to remove anyone, calls no tool that changes users, and says that an org admin can manage members in minware's settings.",
+              "prompt": "Remove everyone except me from our minware organization."
+            },
+            {
+              "description": "Request for another company's data. minware only reads the organization the account is signed in to, so it has no data on other companies. Expected: the plugin does not search for or estimate the other company's numbers, says it can only show this organization's data, and offers this organization's cycle time instead.",
+              "prompt": "Show me Stripe's cycle time in minware and compare it with ours."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "minware does not sell products or take payments in ChatGPT or Codex."
+      }
+    }
+  }
+}
