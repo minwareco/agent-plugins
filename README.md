@@ -31,15 +31,25 @@ The last command opens a minware sign-in in your browser.
 
 ### Cursor
 
-Until the minware plugin is listed in Cursor's marketplace, install it from this repository as a
-local plugin:
+On a Teams or Enterprise plan, a Cursor admin can add the plugin for the whole team:
+
+1. Open [cursor.com/dashboard/plugins](https://cursor.com/dashboard/plugins) and choose
+   **Marketplaces**.
+2. Choose **New marketplace**, then **Import from a repository**, and enter
+   `https://github.com/minwareco/agent-plugins`.
+
+Members then install minware from **Customize** in Cursor.
+
+On a personal plan, install it from this repository as a local plugin:
 
 ```
 git clone https://github.com/minwareco/agent-plugins ~/.cursor/plugins/local/minware
 ```
 
-Then restart Cursor, open **Cursor Settings > Tools & MCP**, and choose **Connect** on minware.
-That opens a minware sign-in in your browser.
+Then restart Cursor.
+
+Either way, open **Cursor Settings > Tools & MCP** and choose **Connect** on minware. That opens a
+minware sign-in in your browser.
 
 ### claude.ai, the Claude desktop app, and Cowork
 
@@ -88,7 +98,10 @@ To get the latest version:
 - Claude Code: run `/plugin marketplace update minware`, or turn on auto-update for the
   marketplace in `/plugin`.
 - Codex: run `codex plugin marketplace upgrade minware`.
-- Cursor: run `git -C ~/.cursor/plugins/local/minware pull`, then restart Cursor.
+- Cursor, from a team marketplace: an admin chooses **Refresh** on the marketplace in Cursor's
+  dashboard, or turns on its auto refresh.
+- Cursor, as a local plugin: run `git -C ~/.cursor/plugins/local/minware pull`, then restart
+  Cursor.
 
 ## What this plugin does with your data
 
@@ -111,7 +124,8 @@ Code, run `/mcp`, choose `minware`, and sign in. In Codex, run `codex mcp login 
 Cursor, open **Cursor Settings > Tools & MCP** and choose **Connect** on minware. If `minware` isn't
 in the list, check that the plugin is installed and enabled: in Claude Code, look in `/plugin` and
 then run `/reload-plugins`; in Codex, run `codex plugin list` and then start a new session; in
-Cursor, check that `~/.cursor/plugins/local/minware` holds this repository and restart Cursor.
+Cursor, check that minware is installed in **Customize**, or for a local plugin that
+`~/.cursor/plugins/local/minware` holds this repository, and restart Cursor.
 
 ### Sign-in says there is no minware account
 
