@@ -100,7 +100,7 @@ minware cloud agent (not your own agent) uses Anthropic's API as its model provi
 saved as a minware report in your organization, which every member can see and edit, including a
 report about a single team or person, and minware keeps a record of each run, including its prompts,
 tool calls, and model responses. For details, see
-[minware.com/docs/mcp](https://minware.com/docs/mcp).
+[minware.com/docs/plugin](https://minware.com/docs/plugin#what-the-plugin-does-with-your-data).
 
 ## Troubleshooting
 
