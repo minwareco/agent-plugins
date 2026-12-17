@@ -9,8 +9,9 @@ description: "Check which data sources minware has loaded for the organization (
 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
 connected: ask the user to connect it, then stop. In Claude Code, run `/mcp` and sign in to minware.
-In Codex, run `codex mcp login minware` in a terminal. In claude.ai, the desktop app, or Cowork,
-open the plugin's Connectors tab.
+In Codex, run `codex mcp login minware` in a terminal. In Cursor, open Cursor Settings > Tools &
+MCP and choose Connect on minware. In claude.ai, the desktop app, or Cowork, open the plugin's
+Connectors tab.
 
 Data availability runs in the minware cloud agent, which saves its result as a minware report.
 
