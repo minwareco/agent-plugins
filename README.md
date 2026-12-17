@@ -1,8 +1,8 @@
 # minware plugin
 
 [minware](https://www.minware.com) measures how engineering work gets done, across tickets, code,
-and AI coding agents. This plugin connects your coding agent (Claude Code, Codex, claude.ai, the
-Claude desktop app, or Cowork) to the minware MCP server and adds skills that run minware's
+and AI coding agents. This plugin connects your coding agent (Claude Code, Codex, Cursor, claude.ai,
+the Claude desktop app, or Cowork) to the minware MCP server and adds skills that run minware's
 analyses. Each analysis runs in minware's cloud agent and saves its result as a minware report,
 which your agent then walks you through.
 
@@ -28,6 +28,18 @@ codex mcp login minware
 ```
 
 The last command opens a minware sign-in in your browser.
+
+### Cursor
+
+Until the minware plugin is listed in Cursor's marketplace, install it from this repository as a
+local plugin:
+
+```
+git clone https://github.com/minwareco/agent-plugins ~/.cursor/plugins/local/minware
+```
+
+Then restart Cursor, open **Cursor Settings > Tools & MCP**, and choose **Connect** on minware.
+That opens a minware sign-in in your browser.
 
 ### claude.ai, the Claude desktop app, and Cowork
 
@@ -76,6 +88,7 @@ To get the latest version:
 - Claude Code: run `/plugin marketplace update minware`, or turn on auto-update for the
   marketplace in `/plugin`.
 - Codex: run `codex plugin marketplace upgrade minware`.
+- Cursor: run `git -C ~/.cursor/plugins/local/minware pull`, then restart Cursor.
 
 ## What this plugin does with your data
 
@@ -94,44 +107,49 @@ tool calls, and model responses. For details, see
 ### Your agent says the minware connector isn't connected
 
 The plugin adds the minware MCP server, but your agent can't use it until you sign in. In Claude
-Code, run `/mcp`, choose `minware`, and sign in. In Codex, run `codex mcp login minware`. If
-`minware` isn't in the list, check that the plugin is installed and enabled: in Claude Code, look
-in `/plugin` and then run `/reload-plugins`; in Codex, run `codex plugin list` and then start a
-new session.
+Code, run `/mcp`, choose `minware`, and sign in. In Codex, run `codex mcp login minware`. In
+Cursor, open **Cursor Settings > Tools & MCP** and choose **Connect** on minware. If `minware` isn't
+in the list, check that the plugin is installed and enabled: in Claude Code, look in `/plugin` and
+then run `/reload-plugins`; in Codex, run `codex plugin list` and then start a new session; in
+Cursor, check that `~/.cursor/plugins/local/minware` holds this repository and restart Cursor.
 
 ### Sign-in says there is no minware account
 
 You signed in with an email address that has no minware account. Sign in with the address you use
 for minware, or sign up at [minware.com](https://www.minware.com) first, then sign in again: in
 Claude Code, run `/mcp`, choose `minware`, and sign in; in Codex, run `codex mcp logout minware`,
-then `codex mcp login minware`.
+then `codex mcp login minware`; in Cursor, sign out of minware in **Cursor Settings > Tools & MCP**
+and connect it again.
 
 ### Sign-in says your agent was not connected because none of your orgs allow report access
 
 Your account isn't a member of any minware organization that gives it access to reports. Ask an
 admin of your organization to add you, then sign in again: in Claude Code, run `/mcp`, choose
-`minware`, and sign in; in Codex, run `codex mcp logout minware`, then `codex mcp login minware`.
+`minware`, and sign in; in Codex, run `codex mcp logout minware`, then `codex mcp login minware`;
+in Cursor, sign out of minware in **Cursor Settings > Tools & MCP** and connect it again.
 
 ### Your agent is reading the wrong organization
 
 A connection reads one organization: the one you chose when you signed in. To switch, sign in again
 and choose the other organization. In Claude Code, run `/mcp`, choose `minware`, clear its
 authentication, and sign in. In Codex, run `codex mcp logout minware`, then
-`codex mcp login minware`.
+`codex mcp login minware`. In Cursor, sign out of minware in **Cursor Settings > Tools & MCP** and
+connect it again.
 
 ### Your agent asks you to sign in again right after you connected
 
 If your organization requires two-factor authentication, minware can end the sign-in the first time
 you use the connection, so that you can set it up. In Claude Code, run `/mcp`, choose `minware`, and
-sign in again. In Codex, run `codex mcp logout minware`, then `codex mcp login minware`. You'll be
-asked to set up two-factor authentication if you haven't already.
+sign in again. In Codex, run `codex mcp logout minware`, then `codex mcp login minware`. In Cursor,
+sign out of minware in **Cursor Settings > Tools & MCP** and connect it again. You'll be asked to set up two-factor authentication if you haven't already.
 
 ### Calls fail with "not a member of the org" or "this organization is disabled"
 
 You were removed from the organization you connected to, or its access to minware was turned off.
 Sign in again and choose another organization (in Claude Code, run `/mcp`, choose `minware`,
 clear its authentication, and sign in; in Codex, run `codex mcp logout minware`, then
-`codex mcp login minware`), or ask an admin of your organization.
+`codex mcp login minware`; in Cursor, sign out of minware in **Cursor Settings > Tools & MCP** and
+connect it again), or ask an admin of your organization.
 
 ### Your agent can't change your organization's settings, metrics, or users
 

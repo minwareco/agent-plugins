@@ -1,0 +1,28 @@
+{
+  "name": "minware",
+  "displayName": "minware",
+  "version": "1.4.0",
+  "description": "Engineering analytics from minware: the minware MCP server and skills that run minware's analyses (data availability, data hygiene, team contributions, and how AI coding agents use their tools and context, how often people step in, and how often agents stop for permission) as reports.",
+  "author": {
+    "name": "minware"
+  },
+  "publisher": "minware",
+  "homepage": "https://www.minware.com",
+  "repository": "https://github.com/minwareco/agent-plugins",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "engineering-analytics",
+    "metrics",
+    "minware",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "mcp",
+    "analytics",
+    "engineering-metrics"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./cursor-mcp.json"
+}
