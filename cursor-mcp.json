@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "minware": {
+      "type": "http",
+      "url": "https://app.minware.com/api/mcp",
+      "auth": {
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json",
+        "scopes": ["read:reports", "write:reports", "offline_access"]
+      }
+    }
+  }
+}
