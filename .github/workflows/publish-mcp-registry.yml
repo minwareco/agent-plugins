@@ -1,0 +1,75 @@
+# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as
+# io.github.minwareco/minware.
+#
+# The registry proves the io.github.minwareco namespace through GitHub Actions OIDC, so this needs no
+# secret and no DNS record. (`mcp-publisher login github` on a laptop only grants a personal
+# namespace: GitHub App user tokens cannot read org roles.)
+#
+# A published version is immutable, so this publishes only a version the registry does not have.
+# default-org-config's build:agent-plugins bumps server.json's version with each plugin release.
+name: Publish to MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # OIDC sign-in to the registry
+      contents: read
+    env:
+      # Move forward on purpose: the registry rejects publishers that are too old.
+      MCP_PUBLISHER_VERSION: v1.8.34
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check whether this version is already published
+        id: check
+        run: |
+          set -euo pipefail
+          name=$(jq -r .name server.json)
+          version=$(jq -r .version server.json)
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            "https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg n "$name" '$n|@uri')/versions/$(jq -rn --arg v "$version" '$v|@uri')")
+          case "$status" in
+            200) echo "::notice::$name $version is already in the registry; nothing to publish."
+                 echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *)   echo "::error::The registry answered $status when looking up $name $version."; exit 1 ;;
+          esac
+
+      - name: Install cosign
+        if: steps.check.outputs.publish == 'true'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Sign in to the MCP Registry
+        if: steps.check.outputs.publish == 'true'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        if: steps.check.outputs.publish == 'true'
+        run: ./mcp-publisher publish
