@@ -40,8 +40,7 @@ On a Teams or Enterprise plan, a Cursor admin can add the plugin for the whole t
 
 Members then install minware from **Customize** in Cursor.
 
-On a personal plan, until the minware plugin is listed in Cursor's marketplace, install it from
-this repository as a local plugin:
+On a personal plan, install it from this repository as a local plugin:
 
 ```
 git clone https://github.com/minwareco/agent-plugins ~/.cursor/plugins/local/minware
