@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minwareco/minware",
+  "title": "minware",
+  "description": "Engineering analytics: metrics, reports and AI coding agent telemetry from Git, Jira and agents.",
+  "websiteUrl": "https://www.minware.com",
+  "repository": {
+    "url": "https://github.com/minwareco/agent-plugins",
+    "source": "github"
+  },
+  "version": "1.5.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/minwareco/agent-plugins/main/assets/logo.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.minware.com/api/mcp"
+    }
+  ]
+}
