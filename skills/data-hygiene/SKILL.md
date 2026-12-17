@@ -9,8 +9,9 @@ description: "Check whether the organization, or one team of it, follows the pra
 
 This skill uses the tools of the minware connector. If they are missing, the connector is not
 connected: ask the user to connect it, then stop. In Claude Code, run `/mcp` and sign in to minware.
-In Codex, run `codex mcp login minware` in a terminal. In claude.ai, the desktop app, or Cowork,
-open the plugin's Connectors tab.
+In Codex, run `codex mcp login minware` in a terminal. In Cursor, open Cursor Settings > Tools &
+MCP and choose Connect on minware. In claude.ai, the desktop app, or Cowork, open the plugin's
+Connectors tab.
 
 This analysis presumes the data sources are connected. When that is in doubt, run the
 data-availability skill first.
